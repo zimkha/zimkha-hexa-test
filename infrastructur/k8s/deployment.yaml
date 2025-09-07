@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zimkha-hexa-test
+  labels:
+    app: backend
+spec:
+  containers:
+    - image: zimkha-hexa-test
+      name: zimkha-hexa-test
+      startupProbe: &probe
+        httpGet:
+          path: /healthz
+          port: 8080
+      livenessProbe: &probe
+      readinessProbe: &probe
